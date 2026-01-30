@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WMPOP Lotofacil - Web Local</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="bg-orbit"></div>
+    <div class="bg-ring"></div>
+    <button id="config-open" class="config-fab" type="button" aria-label="Configuracoes">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <path
+          d="M19.14 12.94a7.62 7.62 0 0 0 .05-.94 7.62 7.62 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.64 7.64 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.64 7.64 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.62 7.62 0 0 0-.05.94 7.62 7.62 0 0 0 .05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.12-.55 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"
+        ></path>
+      </svg>
+    </button>
+    <header class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">WMPOP</span>
+        <h1>Lotofacil Web Local</h1>
+        <p>
+          Interface local para gerar jogos, corrigir apostas e simular cenarios.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-card">
+          <span class="hero-label">Acesso</span>
+          <strong>Rede local</strong>
+          <span class="hero-note">Abra no celular usando o IP do PC.</span>
+          <span id="hero-url" class="hero-url">URL atual: -</span>
+        </div>
+        <div class="hero-card">
+          <span class="hero-label">Abas</span>
+          <strong>Completo</strong>
+          <span class="hero-note">Principal, Jogos Salvos, Avancadas, Corrigidor.</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="principal">Principal</button>
+      <button class="tab-btn" data-tab="salvos">Jogos Salvos</button>
+      <button class="tab-btn" data-tab="avancada">Funcoes Avancadas</button>
+      <button class="tab-btn" data-tab="corrigidor">Corrigidor</button>
+    </nav>
+
+    <main class="container">
+      <section id="principal" class="tab-panel active">
+        <div class="grid-row">
+          <div class="card card-grid" style="--delay: 0.05s">
+            <div class="card-head">
+              <h3>Selecione dezenas (15-25)</h3>
+              <span id="principal-selected" class="pill">Selecionados: 0</span>
+            </div>
+            <div id="num-grid" class="num-grid"></div>
+            <div class="card-footer">
+              <span id="principal-comb">Combinacoes (sem filtro): 0</span>
+            </div>
+          </div>
+
+          <div class="card card-config" style="--delay: 0.12s">
+            <div class="card-head">
+              <h3>Configuracao rapida</h3>
+              <span id="principal-cost" class="pill accent">Custo total: R$ 0,00</span>
+            </div>
+            <div class="form-grid">
+              <label>
+                Dezenas por cartela
+                <select id="principal-dezenas">
+                  <option value="15">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                </select>
+              </label>
+              <label>
+                Quantidade de jogos
+                <input id="principal-qtd" type="number" min="1" max="5000" value="10" />
+              </label>
+              <label>
+                Max acertos (historico)
+                <select id="principal-maxhits">
+                  <option value="12">12</option>
+                  <option value="13" selected>13</option>
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                </select>
+              </label>
+              <label>
+                Blocos (ex: 30,15,10)
+                <input id="principal-blocos" type="text" placeholder="Blocos (max 10)" />
+              </label>
+              <label>
+                Troca base por bloco
+                <input id="principal-trocar-blocos" type="checkbox" checked />
+              </label>
+              <label>
+                Troca nums
+                <input id="principal-troca-n" type="number" min="1" max="6" value="3" />
+              </label>
+              <label>
+                Fixas (ex: 01 02 03)
+                <input id="principal-fixas" type="text" placeholder="Fixas" />
+              </label>
+              <label>
+                Usar fixas
+                <input id="principal-usa-fixas" type="checkbox" />
+              </label>
+            </div>
+            <div class="action-row">
+              <button id="principal-sortear" class="btn ghost">Sortear</button>
+              <button id="principal-limpar" class="btn ghost">Limpar</button>
+              <button id="principal-gerar" class="btn primary">Gerar jogos</button>
+              <button id="principal-gerar-intel" class="btn secondary">Gerar inteligente</button>
+            </div>
+            <div class="action-row">
+              <button id="principal-salvar" class="btn ghost">Salvar jogos</button>
+            </div>
+            <div id="principal-status" class="status"></div>
+          </div>
+        </div>
+
+        <div class="grid-row">
+          <div class="card" style="--delay: 0.16s">
+            <div class="card-head">
+              <h3>Painel rapido</h3>
+              <span class="pill">Quentes, frios, mortos</span>
+            </div>
+            <div class="insights">
+              <div>
+                <strong>Quentes</strong>
+                <div id="principal-quentes" class="chip-list">-</div>
+              </div>
+              <div>
+                <strong>Frios</strong>
+                <div id="principal-frios" class="chip-list">-</div>
+              </div>
+              <div>
+                <strong>Mortos</strong>
+                <div id="principal-mortos" class="chip-list">-</div>
+              </div>
+              <div>
+                <strong>Ultimo</strong>
+                <div id="principal-ultimo" class="chip-list">-</div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button id="principal-insights" class="btn ghost">Atualizar painel</button>
+            </div>
+          </div>
+
+          <div class="card card-results" style="--delay: 0.2s">
+            <div class="card-head">
+              <h3>Jogos e resultados</h3>
+              <div class="action-row compact">
+                <button id="principal-copy" class="btn ghost">Copiar jogos</button>
+                <button id="principal-save" class="btn ghost">Salvar jogos</button>
+                <button id="principal-send" class="btn secondary">Enviar ao corrigidor</button>
+              </div>
+            </div>
+            <pre id="principal-output" class="output">Nenhum jogo gerado ainda.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="salvos" class="tab-panel">
+        <div class="grid-row">
+          <div class="card" style="--delay: 0.05s">
+            <div class="card-head">
+              <h3>Conjuntos salvos</h3>
+              <div class="action-row compact">
+                <button id="salvos-refresh" class="btn ghost">Atualizar lista</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Criado em</th>
+                    <th>Descricao</th>
+                    <th>Qtd</th>
+                  </tr>
+                </thead>
+                <tbody id="salvos-body"></tbody>
+              </table>
+            </div>
+            <div id="salvos-info" class="status">Nenhum jogo salvo ainda.</div>
+          </div>
+
+          <div class="card" style="--delay: 0.12s">
+            <div class="card-head">
+              <h3>Preview</h3>
+              <div class="action-row compact">
+                <button id="salvos-copy" class="btn ghost">Copiar jogos</button>
+                <button id="salvos-send" class="btn secondary">Enviar ao corrigidor</button>
+                <button id="salvos-delete" class="btn ghost">Apagar conjunto</button>
+              </div>
+            </div>
+            <pre id="salvos-preview" class="summary">Selecione um conjunto.</pre>
+            <div id="salvos-status" class="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="avancada" class="tab-panel">
+        <div class="grid-row">
+          <div class="card" style="--delay: 0.05s">
+            <div class="card-head">
+              <h3>Concurso base</h3>
+            </div>
+            <label>
+              Concurso
+              <select id="adv-concurso"></select>
+            </label>
+            <div class="action-row">
+              <button id="adv-carregar" class="btn primary">Carregar concursos</button>
+              <span id="adv-concurso-info" class="hint">Aguardando...</span>
+            </div>
+            <div class="card-head">
+              <h4>Grupo A (concurso)</h4>
+            </div>
+            <div id="adv-grupo-a" class="result-label">-</div>
+            <div class="card-head">
+              <h4>Grupo B (10 que nao sairam)</h4>
+            </div>
+            <div id="adv-grupo-b" class="result-label">-</div>
+          </div>
+
+          <div class="card" style="--delay: 0.12s">
+            <div class="card-head">
+              <h3>Configuracao</h3>
+            </div>
+            <div class="form-grid">
+              <label>Qtd jogos <input id="adv-qtd" type="number" min="1" max="5000" value="100" /></label>
+              <label>Seed <input id="adv-seed" type="number" min="0" max="999999" value="0" /></label>
+              <label>Aleatoriedade (%) <input id="adv-rand" type="number" min="0" max="100" value="35" /></label>
+              <label>Qtd do grupo A (auto 7-10 por jogo) <input id="adv-a-count" type="text" value="7-10" readonly /></label>
+              <label>Dif. minima <input id="adv-dist-min" type="number" min="0" max="10" value="1" /></label>
+              <label>Usar historico <input id="adv-usa-hist" type="checkbox" checked /></label>
+              <label>Max historico <input id="adv-hist-max" type="number" min="10" max="15" value="13" /></label>
+              <label>Excluir auto (ativa) <input id="adv-auto-exc" type="checkbox" /></label>
+              <label>Excluir auto A (qtd) <input id="adv-auto-a" type="number" min="0" max="5" value="2" /></label>
+              <label>Excluir auto B (qtd) <input id="adv-auto-b" type="number" min="0" max="5" value="2" /></label>
+              <label>Trocar auto a cada X jogos <input id="adv-auto-refresh" type="number" min="1" max="5000" value="10" /></label>
+              <label>Excluir A (manual) <input id="adv-exc-a" type="text" placeholder="Ex.: 01 02 03" /></label>
+              <label>Excluir B (manual) <input id="adv-exc-b" type="text" placeholder="Ex.: 04 05 06" /></label>
+            </div>
+            <label>
+              Excluir blocos (ex: 01 02 03; 10 11 12)
+              <textarea id="adv-exc-blocos" rows="3" placeholder="Blocos separados por ponto e virgula"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="card" style="--delay: 0.18s">
+          <div class="card-head">
+            <h3>Resultados</h3>
+          </div>
+          <div class="action-row">
+            <button id="adv-gerar" class="btn primary" type="button">Gerar jogos</button>
+            <button id="adv-copy" class="btn ghost" type="button">Copiar jogos</button>
+            <button id="adv-save" class="btn ghost" type="button">Salvar jogos</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Dezenas</th>
+                  <th>A</th>
+                  <th>B</th>
+                  <th>Soma</th>
+                  <th>Pares</th>
+                  <th>Seq max</th>
+                </tr>
+              </thead>
+              <tbody id="adv-table-body"></tbody>
+            </table>
+          </div>
+          <div id="adv-status" class="status"></div>
+        </div>
+      </section>
+
+      <section id="corrigidor" class="tab-panel">
+        <div class="grid-row">
+          <div class="card" style="--delay: 0.05s">
+            <div class="card-head">
+              <h3>Concursos oficiais</h3>
+              <span class="pill">API publica</span>
+            </div>
+            <label>
+              Modalidade
+              <select id="corr-loteria">
+                <option value="lotofacil">Lotofacil (15-19)</option>
+              </select>
+            </label>
+            <div class="action-row">
+              <button id="corr-download" class="btn primary">Baixar concursos</button>
+              <span id="corr-download-info" class="hint">Aguardando...</span>
+            </div>
+            <label>
+              Concurso
+              <select id="corr-concurso" disabled>
+                <option value="">-</option>
+              </select>
+            </label>
+            <div id="corr-concurso-nums" class="result-label">-</div>
+          </div>
+
+          <div class="card" style="--delay: 0.12s">
+            <div class="card-head">
+              <h3>Modo de correcao</h3>
+              <span class="pill accent">Resultado</span>
+            </div>
+            <div class="radio-group">
+              <label><input type="radio" name="corr-mode" value="oficial" checked /> Oficial</label>
+              <label><input type="radio" name="corr-mode" value="aleatorio" /> Aleatorio</label>
+              <label><input type="radio" name="corr-mode" value="manual" /> Manual</label>
+            </div>
+            <label>
+              Dezenas (manual)
+              <input id="corr-manual" type="text" placeholder="Ex.: 01 02 03 ... (15 numeros)" />
+            </label>
+            <div class="form-row">
+              <label>
+                Seed
+                <input id="corr-seed" type="number" min="0" max="999999" value="0" />
+              </label>
+              <button id="corr-sortear" class="btn ghost">Sortear resultado</button>
+            </div>
+            <div id="corr-resultado" class="result-label">Resultado em uso: -</div>
+          </div>
+        </div>
+
+        <div class="card" style="--delay: 0.18s">
+          <div class="card-head">
+            <h3>Adicionar apostas por texto</h3>
+            <span class="pill">Uma linha por jogo</span>
+          </div>
+          <textarea
+            id="corr-text"
+            rows="4"
+            placeholder="Ex.: 01 02 03 ... (15-19 numeros)"
+          ></textarea>
+          <div class="action-row">
+            <button id="corr-add" class="btn primary">Adicionar apostas do texto</button>
+          </div>
+        </div>
+
+        <div class="card card-results" style="--delay: 0.24s">
+          <div class="card-head">
+            <h3>Apostas e resultados</h3>
+            <div class="action-row compact">
+              <button id="corr-corrigir" class="btn primary">Corrigir agora</button>
+              <button id="corr-copy" class="btn ghost">Copiar resumo</button>
+              <button id="corr-clear" class="btn ghost">Limpar apostas</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Jogo (K)</th>
+                  <th>Acertos</th>
+                  <th>Premio</th>
+                  <th>Acertados</th>
+                  <th>Faltantes</th>
+                </tr>
+              </thead>
+              <tbody id="corr-table-body"></tbody>
+            </table>
+          </div>
+          <pre id="corr-summary" class="summary">Resumo: -</pre>
+          <div id="corr-status" class="status"></div>
+        </div>
+      </section>
+
+      <section id="config" class="tab-panel">
+        <div class="grid-row">
+          <div class="card" style="--delay: 0.05s">
+            <div class="card-head">
+              <h3>Tema</h3>
+            </div>
+            <label>
+              Tema do app
+              <select id="cfg-theme">
+                <option value="light">Claro</option>
+                <option value="dark">Escuro</option>
+              </select>
+            </label>
+            <div id="cfg-status" class="status"></div>
+          </div>
+
+          <div class="card" style="--delay: 0.12s">
+            <div class="card-head">
+              <h3>Banco de dados</h3>
+            </div>
+            <div id="cfg-db-info" class="status">Concursos no banco: -</div>
+            <div class="action-row">
+              <button id="cfg-update" class="btn primary">Atualizar banco</button>
+              <button id="cfg-delete-last" class="btn ghost">Apagar ultimo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-row">
+          <div class="card" style="--delay: 0.18s">
+            <div class="card-head">
+              <h3>Premios da aposta</h3>
+            </div>
+            <div class="form-grid">
+              <label>11 acertos (R$) <input id="cfg-premio-11" type="number" step="0.01" min="0" /></label>
+              <label>12 acertos (R$) <input id="cfg-premio-12" type="number" step="0.01" min="0" /></label>
+              <label>13 acertos (R$) <input id="cfg-premio-13" type="number" step="0.01" min="0" /></label>
+              <label>14 acertos (R$) <input id="cfg-premio-14" type="number" step="0.01" min="0" /></label>
+            </div>
+            <div class="action-row">
+              <button id="cfg-premios-save" class="btn primary">Salvar premios</button>
+            </div>
+          </div>
+
+          <div class="card" style="--delay: 0.22s">
+            <div class="card-head">
+              <h3>Painel rapido</h3>
+            </div>
+            <div class="insights">
+              <div>
+                <strong>Quentes</strong>
+                <div id="cfg-quentes" class="chip-list">-</div>
+              </div>
+              <div>
+                <strong>Frios</strong>
+                <div id="cfg-frios" class="chip-list">-</div>
+              </div>
+              <div>
+                <strong>Mortos</strong>
+                <div id="cfg-mortos" class="chip-list">-</div>
+              </div>
+              <div>
+                <strong>Ultimo</strong>
+                <div id="cfg-ultimo" class="chip-list">-</div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button id="cfg-insights" class="btn ghost">Atualizar painel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <noscript>Ative o JavaScript para usar a interface.</noscript>
+    <div id="copy-overlay" class="copy-overlay" aria-hidden="true">
+      <div class="copy-modal">
+        <div class="copy-head">
+          <strong>Copiar jogos</strong>
+          <button id="copy-close" type="button" class="btn ghost">Fechar</button>
+        </div>
+        <p>Selecione e copie manualmente (Ctrl+C).</p>
+        <textarea id="copy-text" rows="8" readonly></textarea>
+      </div>
+    </div>
+    <script src="app.js?v=20260130"></script>
+  </body>
+</html>

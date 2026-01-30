@@ -1,0 +1,10 @@
+# Ignore local/db/build artifacts
+lotofacil.sqlite
+lotofacil.sqlite-wal
+lotofacil.sqlite-shm
+_unused/
+__pycache__/
+*.pyc
+build/
+dist/
+installer/
